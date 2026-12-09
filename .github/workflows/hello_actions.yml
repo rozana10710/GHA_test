@@ -1,0 +1,16 @@
+# .github/workflows/test.yml
+name: Test my action
+on: [push, workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # required for local actions
+
+      - id: hello
+        uses: ./.github/actions/hello
+        with:
+          who: Rosanna
+
+      - run: echo "Greeted at ${{ steps.hello.outputs.time }}"
